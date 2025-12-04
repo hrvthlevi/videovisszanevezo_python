@@ -8,11 +8,6 @@ EXTENSIONS = {".mov", ".mp4", ".mkv", ".csv", ".arch"}
 
 
 def parse_log(log_path: Path) -> dict[str, str]:
-    """
-    Logból összerak egy mappinget:
-    új_torzs -> régi_torzs
-    pl. '1234567' -> 'nyaralas_2024'
-    """
     mapping: dict[str, str] = {}
 
     if not log_path.exists():
@@ -94,7 +89,7 @@ def rename_related_files(folder: Path, mapping: dict[str, str]) -> None:
 def main():
     mapping = parse_log(LOG_FILE)
     if not mapping:
-        print("A logból nem sikerült mappinget építeni. Nézd meg a log formátumát.")
+        print("Nem sikerült kiolvasni a fájlneveket a logból. Valószínűleg más a formátuma.")
         return
 
     print(f"{len(mapping)} db névpár beolvasva a logból.")
